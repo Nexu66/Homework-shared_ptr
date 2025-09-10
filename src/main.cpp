@@ -14,11 +14,9 @@ int main(){
     MySharedPtr<int> ptr1;
     MySharedPtr<int> ptr2{new int{20}};
 
-    cout<<ptr2.use_count()<<"\n";
-
     ptr1 = ptr2;
-
-    cout<<ptr2.use_count()<<"\n";
+    cout<<ptr1.use_count()<<"\n";
+    ptr1 = std::move(ptr2);
     cout<<ptr1.use_count()<<"\n";
 
 }

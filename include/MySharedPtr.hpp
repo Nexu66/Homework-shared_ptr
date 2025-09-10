@@ -67,7 +67,7 @@ inline MySharedPtr<T>::~MySharedPtr()
 template <typename T>
 inline MySharedPtr<T> &MySharedPtr<T>::operator=(const MySharedPtr &other) noexcept
 {
-    if(this == &other)
+    if(m_counter == other.m_counter)
         return *this;
 
     if(m_counter){

@@ -89,6 +89,13 @@ TEST_F(TestMySharedPtr, CopyAssigmentReleasesOwnership){
     EXPECT_EQ(ptr3.use_count(), 2);
 }
 
+TEST_F(TestMySharedPtr, SelfCopyAssigment){
+    using namespace testing;
+    MySharedPtr<int> ptr{new int{10}};
+    ptr = ptr;
+    EXPECT_THAT(ptr.get(), Pointee(10));
+}
+
 TEST_F(TestMySharedPtr, MoveAssigmentTransfersOwnership){
     using namespace testing;
 
@@ -126,6 +133,13 @@ TEST_F(TestMySharedPtr, MoveAssigmentReleasesOwnership){
     EXPECT_EQ(ptr1.use_count(), 1);
     EXPECT_EQ(ptr3.use_count(), 0);
     EXPECT_THAT(ptr3.get(), IsNull());
+}
+
+TEST_F(TestMySharedPtr, SelfMoveAssigment){
+    using namespace testing;
+    MySharedPtr<int> ptr{new int{10}};
+    ptr = std::move(ptr);
+    EXPECT_THAT(ptr.get(), Pointee(10));
 }
 
 TEST_F(TestMySharedPtr, DestructorReleasesOwnership){
